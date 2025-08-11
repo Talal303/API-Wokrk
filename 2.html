@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+     body {
+        font-family: 'Roboto', Arial, sans-serif;
+        background: linear-gradient(159deg, rgba(0, 71, 171, 1) 0%, rgba(28, 169, 201, 1) 100%);
+        color: #234567;
+        text-align: center;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(100, 149, 237, 0.15);
+        padding: 2.5rem 2rem 2rem 2rem;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        transition: box-shadow 0.2s;
+    }
+
+    .container:hover {
+        box-shadow: 0 10px 40px rgba(100, 149, 237, 0.25);
+    }
+
+    h1 {
+        color: #1976d2;
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 17px;
+        background: linear-gradient(90deg, #42a5f5 0%, #1976d2 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 1rem;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(100, 149, 237, 0.10);
+        transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #1976d2 0%, #42a5f5 100%);
+        transform: translateY(-2px) scale(1.03);
+    }
+
+    h3#output {
+        color: #1976d2;
+        min-height: 60px;
+        margin-top: 1.5rem;
+        font-size: 1.15rem;
+        font-weight: 500;
+        opacity: 1;
+        transition: opacity 0.3s;
+    }
+</style>
+<body>
+    
+    <div class="container">
+        <h1>Cat Facts</h1>
+        <p>Check the console for a random cat fact!</p>
+        <p>Click the button below to fetch a new cat fact.</p>
+        <button onclick="fetchCatFact() ">Get New Cat Fact</button>
+        <h3 id="output"></h3>
+    </div>
+    <script>
+
+        let output = document.getElementById('output');
+
+        const URL = 'https://catfact.ninja/fact';
+        async function fetchCatFact() {
+            try {
+                const response = await fetch(URL);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+                console.log(data);
+                console.log(data.fact);
+                output.textContent = data.fact;
+            } catch (error) {
+                console.error('There has been a problem with your fetch operation:', error);
+            }
+        }
+    </script>
+</body>
+</html>
